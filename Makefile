@@ -1,7 +1,7 @@
 
-.PHONY: ubuntu2404 all alma10 rocky10 centos10 kube ubuntu2604
+.PHONY: ubuntu2404 all alma10 rocky10 centos10 kube ubuntu2604 archlinux
 
-all: ubuntu2604 ubuntu2404 alma10 rocky10 centos10 kube openclaw
+all: ubuntu2604 ubuntu2404 alma10 rocky10 centos10 kube openclaw archlinux
 
 ubuntu2404:
 	packer init ubuntu2404/packer.pkr.hcl
@@ -30,3 +30,7 @@ kube:
 openclaw:
 	packer init ubuntu_openclaw/packer.pkr.hcl
 	packer build -var-file variables.pkvars.hcl -var "machine_id=999999993" ubuntu_openclaw/
+
+arch:
+	packer init archlinux/packer.pkr.hcl
+	packer build -var-file variables.pkvars.hcl -var "machine_id=999999992" archlinux/

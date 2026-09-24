@@ -1,5 +1,9 @@
 #! /bin/bash
 
+sudo apt update && sudo apt -y full-upgrade && sudo apt -y autoremove
+
+sudo apt install -y nfs-common open-iscsi
+
 sudo tee /etc/modules-load.d/containerd.conf << EOF
 overlay
 br_netfilter
@@ -17,8 +21,8 @@ sudo modprobe overlay && sudo modprobe br_netfilter && sudo sysctl --system
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/docker.gpg
 sudo add-apt-repository -y "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" 
 
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | sudo gpg  --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg 
-echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list 
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg  --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg 
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list 
 
 
 while sudo fuser /var/lib/dpkg/lock > /dev/null 2>&1; do
@@ -39,4 +43,3 @@ sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/c
 
 sudo systemctl enable containerd 
 sudo systemctl restart containerd
-
