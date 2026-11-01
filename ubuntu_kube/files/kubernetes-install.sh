@@ -1,8 +1,10 @@
 #! /bin/bash
 
-sudo apt update && sudo apt -y full-upgrade && sudo apt -y autoremove
+sudo swapoff -a
 
-sudo apt install -y nfs-common open-iscsi
+sudo sed -i '/\bswap\b/s/^[^#]/# &/' /etc/fstab
+
+sudo apt update && sudo apt -y full-upgrade && sudo apt -y autoremove
 
 sudo tee /etc/modules-load.d/containerd.conf << EOF
 overlay
@@ -36,7 +38,7 @@ while sudo fuser /var/lib/apt/lists/lock > /dev/null 2>&1; do
 done
 
 sudo apt update 
-sudo apt install -y containerd.io kubelet kubeadm kubectl
+sudo apt install -y containerd.io kubelet kubeadm kubectl nfs-common open-iscsi runc
 
 containerd config default | sudo tee /etc/containerd/config.toml >/dev/null 2>&1 
 sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
