@@ -1,7 +1,7 @@
 packer {
   required_plugins {
     name = {
-      version = "~> 1.2.3"
+      version = "~> 1.2.4"
       source  = "github.com/hashicorp/proxmox"
     }
   }
@@ -28,7 +28,9 @@ source "proxmox-iso" "ubuntu-server-resolute-raccoon" {
     
     template_name               = "ubuntu26.04-${formatdate("YYYYMMDD", timestamp())}"
 
-    qemu_agent                  = true
+    qemu_agent                  = false
+    ssh_host = "192.168.3.250"
+    
 
     scsi_controller             = "virtio-scsi-single"
 

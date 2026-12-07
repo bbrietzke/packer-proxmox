@@ -1,4 +1,3 @@
-
 #cloud-config
 autoinstall:
   version: 1
@@ -8,12 +7,14 @@ autoinstall:
   ssh:
     install-server: true
     allow-pw: true
-    authorized-keys: 
+    authorized-keys:
       - "${ssh_public_key}"
     allow_public_ssh_keys: true
   packages:
-    - qemu-guest-agent
     - sudo
+  apt:
+    geoip: false
+    fallback: offline-install
   storage:
     layout:
       name: direct
@@ -23,28 +24,33 @@ autoinstall:
     version: 2
     ethernets:
       all-en:
-        dhcp4: true
-        dhcp4-overrides:
-          use-dns: false
-        match: 
+        match:
           name: en*
-        dhcp4-overrides:
-          use-dns: false
+        dhcp4: false
+        addresses:
+          - 192.168.3.250/24
+        routes:
+          - to: default
+            via: 192.168.3.1
+        nameservers:
+          addresses:
+            - 1.1.1.1
+            - 8.8.8.8
       all-eth:
-        dhcp4: true
-        match: 
+        match:
           name: eth*
+        dhcp4: true
   user-data:
-    package_upgrade: yes
+    package_upgrade: true
     timezone: ${timezone}
     disable_root: false
     ssh_pwauth: true
-    chpasswd:
-      expire: false
-      users:
-      - {name: ubuntu, password: ${root_password}, type: text}
-users:
-- name: ubuntu
-  groups: users
-  sudo: ALL=(ALL) NOPASSWD:ALL
-  ssh_authorized_keys: "${ssh_public_key}"
+    users:
+      - name: ubuntu
+        groups: [adm, sudo]
+        shell: /bin/bash
+        sudo: ALL=(ALL) NOPASSWD:ALL
+        lock_passwd: false
+        plain_text_passwd: "${root_password}"
+        ssh_authorized_keys:
+          - "${ssh_public_key}"
