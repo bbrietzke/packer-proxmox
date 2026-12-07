@@ -1,0 +1,2 @@
+# Local settings with secrets; copy variables.example.pkvars.hcl to create it
+variables.pkvars.hcl
