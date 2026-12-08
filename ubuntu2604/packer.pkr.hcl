@@ -28,9 +28,7 @@ source "proxmox-iso" "ubuntu-server-resolute-raccoon" {
     
     template_name               = "ubuntu26.04-${formatdate("YYYYMMDD", timestamp())}"
 
-    qemu_agent                  = false
-    ssh_host = "192.168.3.250"
-    
+    qemu_agent                  = true
 
     scsi_controller             = "virtio-scsi-single"
 

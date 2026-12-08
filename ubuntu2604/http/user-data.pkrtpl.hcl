@@ -27,16 +27,7 @@ autoinstall:
       all-en:
         match:
           name: en*
-        dhcp4: false
-        addresses:
-          - 192.168.3.250/24
-        routes:
-          - to: default
-            via: 192.168.3.1
-        nameservers:
-          addresses:
-            - 1.1.1.1
-            - 8.8.8.8
+        dhcp4: true
       all-eth:
         match:
           name: eth*
