@@ -103,6 +103,10 @@ source "proxmox-iso" "windows2025" {
         firewall                = "false"
     }
 
+    # Cloud-init drive for Cloudbase-Init; ostype win11 makes Proxmox use configdrive2
+    cloud_init                  = true
+    cloud_init_storage_pool     = "${var.vm_storage_pool}"
+
     # Empty disk falls through to the DVD on first boot; installed OS boots after
     boot                        = "order=scsi0;sata0"
     boot_wait                   = "3s"
@@ -121,6 +125,20 @@ build {
 
     name = "windows-server-2025"
     sources = ["proxmox-iso.windows2025"]
+
+    provisioner "powershell" {
+        script = "windows2025/files/install-cloudbase-init.ps1"
+    }
+
+    provisioner "file" {
+        source      = "windows2025/files/cloudbase-init.conf"
+        destination = "C:\\Program Files\\Cloudbase Solutions\\Cloudbase-Init\\conf\\cloudbase-init.conf"
+    }
+
+    provisioner "file" {
+        source      = "windows2025/files/cloudbase-init-unattend.conf"
+        destination = "C:\\Program Files\\Cloudbase Solutions\\Cloudbase-Init\\conf\\cloudbase-init-unattend.conf"
+    }
 
     # Answer file used by clones on first boot after sysprep
     provisioner "file" {
@@ -144,6 +162,9 @@ build {
     provisioner "powershell" {
         inline = [
             "Remove-Item -Force -ErrorAction SilentlyContinue C:\\Windows\\Temp\\*",
+            # Forget any Cloudbase-Init runs during the build so clones start fresh
+            "Get-ChildItem 'HKLM:\\SOFTWARE\\Cloudbase Solutions\\Cloudbase-Init' -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force",
+            "Remove-Item -Force -ErrorAction SilentlyContinue 'C:\\Program Files\\Cloudbase Solutions\\Cloudbase-Init\\log\\*'",
             "$tag = \"$env:SystemRoot\\System32\\Sysprep\\Sysprep_succeeded.tag\"",
             "Remove-Item -Force -ErrorAction SilentlyContinue $tag",
             "& $env:SystemRoot\\System32\\Sysprep\\sysprep.exe /generalize /oobe /mode:vm /quit /unattend:C:\\Windows\\System32\\Sysprep\\unattend.xml | Out-Null",

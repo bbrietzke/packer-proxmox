@@ -12,6 +12,7 @@ autoinstall:
     allow_public_ssh_keys: true
   packages:
     - sudo
+    - qemu-guest-agent
   apt:
     geoip: false
     fallback: offline-install
