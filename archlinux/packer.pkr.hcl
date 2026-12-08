@@ -26,7 +26,7 @@ source "proxmox-iso" "archlinux" {
         iso_checksum            = "none"
     }
     
-    template_name               = "kubernetes-${formatdate("YYYYMMDD", timestamp())}"
+    template_name               = "arch-${formatdate("YYYYMMDD", timestamp())}"
 
     qemu_agent                  = true
 

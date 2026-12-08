@@ -1,7 +1,7 @@
 
-.PHONY: ubuntu2404 all alma10 rocky10 centos10 kube ubuntu2604 archlinux windows2025
+.PHONY: all ubuntu2404 ubuntu2604 alma10 rocky10 centos10 kube openclaw arch windows2025
 
-all: ubuntu2604 ubuntu2404 alma10 rocky10 centos10 kube openclaw archlinux windows2025
+all: ubuntu2604 ubuntu2404 alma10 rocky10 centos10 kube openclaw arch windows2025
 
 ubuntu2404:
 	packer init ubuntu2404/packer.pkr.hcl
